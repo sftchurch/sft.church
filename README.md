@@ -184,7 +184,7 @@ That's it. From then on the site rebuilds itself on the schedule.
 npm install
 npm run fetch      # downloads the calendar and writes event.json (needs curl)
 npm run build      # assembles dist/
-npm run preview    # serves dist/ at http://localhost:3000
+npm run preview    # serves dist/ locally and prints the URL
 ```
 
 or just `npm start` for all three. To preview with a different calendar:
