@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solid Foundation Texas | New Braunfels, TX</title>
+  <meta name="description" content="Passionately proclaiming uncompromising Truth. Join Solid Foundation Texas in New Braunfels, TX.">
+  <meta name="keywords" content="Solid Foundation Texas, church, New Braunfels, Texas, Bible study, prayer, worship, community">
+  <meta name="author" content="Solid Foundation Texas">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sft.church/">
+  <meta property="og:title" content="Solid Foundation Texas">
+  <meta property="og:description" content="Passionately proclaiming uncompromising Truth.">
+  <meta property="og:image" content="https://sft.church/og-image.png?v=2">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Solid Foundation Texas">
+  <meta name="twitter:description" content="Passionately proclaiming uncompromising Truth.">
+  <meta name="twitter:image" content="https://sft.church/og-image.png?v=2">
+  <style>
+    :root {
+      --bg-color: #f8f9fa;
+      --text-color: #1a1a1a;
+      --btn-bg: #ffffff;
+      --btn-border: #e0e0e0;
+      --btn-hover: #f0f0f0;
+      --accent: #4a5568;
+      --modal-bg: #ffffff;
+      --tagline-color: #a0a0a0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-color: #121212;
+        --text-color: #e4e4e4;
+        --btn-bg: #1e1e1e;
+        --btn-border: #333333;
+        --btn-hover: #2a2a2a;
+        --accent: #9ca3af;
+        --modal-bg: #1e1e1e;
+        --tagline-color: #888888;
+      }
+    }
+
+    /* Manual theme overrides */
+    [data-theme="light"] {
+      --bg-color: #f8f9fa;
+      --text-color: #1a1a1a;
+      --btn-bg: #ffffff;
+      --btn-border: #e0e0e0;
+      --btn-hover: #f0f0f0;
+      --accent: #4a5568;
+      --modal-bg: #ffffff;
+      --tagline-color: #a0a0a0;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #121212;
+      --text-color: #e4e4e4;
+      --btn-bg: #1e1e1e;
+      --btn-border: #333333;
+      --btn-hover: #2a2a2a;
+      --accent: #9ca3af;
+      --modal-bg: #1e1e1e;
+      --tagline-color: #888888;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 24px;
+      position: relative;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background-image: url('hero-bg.webp');
+      background-size: cover;
+      background-position: center calc(var(--parallax-offset, 0px));
+      background-repeat: no-repeat;
+      opacity: 0.25;
+      mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+      will-change: background-position;
+    }
+
+    /* Gradually raise bg image from 700px to 1250px */
+    @media (min-width: 700px) and (max-width: 1249px) {
+      .hero-bg {
+        background-position: center calc((100vw - 700px) * -0.22 + var(--parallax-offset, 0px));
+      }
+    }
+
+    /* Max raise at 1250px and above */
+    @media (min-width: 1250px) {
+      .hero-bg {
+        background-position: center calc(-120px + var(--parallax-offset, 0px));
+      }
+    }
+
+    main {
+      width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .profile-image {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      margin: 0 auto 16px;
+      object-fit: cover;
+    }
+
+    .profile h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .profile .tagline {
+      font-size: 14px;
+      color: var(--tagline-color);
+      line-height: 1.5;
+    }
+
+    .contact-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px 24px;
+      background-color: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .contact-box a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-color);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .contact-box a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-box svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 16px 24px;
+      background-color: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-color);
+      font-size: 16px;
+      font-weight: 500;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .link-btn:hover {
+      background-color: var(--btn-hover);
+      transform: translateY(-2px);
+    }
+
+    .link-btn:active {
+      transform: translateY(0);
+    }
+
+    .link-btn svg,
+    .link-btn img {
+      width: 20px;
+      height: 20px;
+      margin-right: 12px;
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 48px;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .carousel {
+      width: 100%;
+      margin-top: 24px;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--btn-bg);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .carousel-inner {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-slides {
+      display: flex;
+      transition: transform 0.3s ease;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      aspect-ratio: 4/5;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-nav {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .carousel-nav.prev {
+      left: 0;
+      justify-content: flex-start;
+      padding-left: 8px;
+    }
+
+    .carousel-nav.next {
+      right: 0;
+      justify-content: flex-end;
+      padding-right: 8px;
+    }
+
+    .carousel-nav.hidden {
+      display: none;
+    }
+
+    .carousel-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      pointer-events: none;
+    }
+
+    .carousel-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: #262626;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .carousel-dot.active {
+      background: #fff;
+    }
+
+    .carousel-link-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+    }
+
+    /* Donate Modal */
+    .modal-overlay {
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal {
+      background: var(--modal-bg);
+      border-radius: 16px;
+      padding: 32px 24px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      transform: scale(0.96);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-overlay.active .modal {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: var(--btn-hover);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .modal-close:hover {
+      background: var(--btn-border);
+    }
+
+    .modal h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .donate-options {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .donate-card {
+      border-radius: 14px;
+      text-align: left;
+    }
+
+    .donate-card.cashapp,
+    .donate-card.card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .donate-card.cashapp {
+      background: #00D632;
+    }
+
+    .donate-card.card {
+      background: #2563EB;
+    }
+
+    .donate-card.cashapp:hover,
+    .donate-card.card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .donate-card.cashapp > svg,
+    .donate-card.card > svg {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .donate-card-text {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .donate-card-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .donate-card-sub {
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .donate-card-arrow {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    .donate-card.zelle-card {
+      padding: 16px 18px;
+      background: rgba(109, 30, 212, 0.07);
+      border: 1px solid rgba(109, 30, 212, 0.22);
+    }
+
+    [data-theme="dark"] .donate-card.zelle-card {
+      background: rgba(146, 102, 226, 0.14);
+      border-color: rgba(146, 102, 226, 0.35);
+    }
+
+    .zelle-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .zelle-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #6D1ED4;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .zelle-badge svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .zelle-card .donate-card-sub {
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    .zelle-email-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 16px;
+      border: 1px solid rgba(109, 30, 212, 0.3);
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--text-color);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .zelle-email-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .zelle-email-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .zelle-email-btn .check-icon {
+      display: none;
+    }
+
+    .zelle-email-btn.copied {
+      border-color: #16a34a;
+    }
+
+    .zelle-email-btn.copied .copy-icon {
+      display: none;
+    }
+
+    .zelle-email-btn.copied .check-icon {
+      display: block;
+    }
+
+    .zelle-email-btn.copied svg {
+      color: #16a34a;
+    }
+
+    .zelle-card .zelle-info-hint {
+      font-size: 12px;
+      color: var(--tagline-color);
+      margin: 10px 0 0;
+      text-align: center;
+    }
+
+    /* Socials Section */
+    .socials-section {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .socials-label {
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .socials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+      background-color: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-color);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .social-btn.instagram:hover {
+      background-color: rgba(225,48,108,0.08);
+    }
+
+    .social-btn.facebook:hover {
+      background-color: rgba(24,119,242,0.08);
+    }
+
+    .social-btn.youtube:hover {
+      background-color: rgba(255,0,0,0.08);
+    }
+
+    .social-btn.threads:hover {
+      background-color: rgba(0,0,0,0.06);
+    }
+
+    .social-btn svg {
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+    }
+
+    /* Events Section */
+    .events-section {
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .events-section.loaded {
+      display: block;
+    }
+
+    .events-label {
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .event-card {
+      display: none;
+      width: 100%;
+      padding: 16px;
+      background-color: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      border-radius: 12px;
+      color: var(--text-color);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .event-card.loaded {
+      display: flex;
+    }
+
+    .event-card.clickable {
+      cursor: pointer;
+    }
+
+    .event-card.clickable:hover {
+      background-color: var(--btn-hover);
+      transform: translateY(-2px);
+    }
+
+    .event-card-icon {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--btn-hover);
+      border-radius: 10px;
+      transition: background-color 0.3s ease;
+    }
+
+    .event-card.clickable:hover .event-card-icon {
+      background-color: var(--btn-border);
+    }
+
+    .event-card-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--text-color);
+    }
+
+    .event-card-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .event-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .event-card-time {
+      font-size: 12px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .event-card-arrow {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      display: none;
+    }
+
+    .event-card.clickable .event-card-arrow {
+      display: block;
+    }
+
+    .event-card-arrow svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--accent);
+    }
+
+    /* Event Modal */
+    .event-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .event-modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .event-modal {
+      background: var(--bg-color);
+      border-radius: 20px;
+      padding: 0;
+      max-width: 420px;
+      width: 100%;
+      position: relative;
+      max-height: 85vh;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      transform: scale(0.95) translateY(10px);
+      transition: transform 0.25s ease;
+    }
+
+    .event-modal-overlay.active .event-modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .event-modal-header {
+      padding: clamp(20px, 6vw, 28px) clamp(16px, 5vw, 24px) clamp(16px, 4vw, 20px);
+      border-bottom: 1px solid var(--btn-border);
+    }
+
+    .event-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: var(--btn-bg);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .event-modal-close:hover {
+      background: var(--btn-hover);
+      transform: scale(1.05);
+    }
+
+    .event-modal-title {
+      font-size: clamp(18px, 5vw, 22px);
+      font-weight: 700;
+      margin: 0;
+      padding-right: 40px;
+      line-height: 1.3;
+    }
+
+    .event-modal-body {
+      padding: clamp(16px, 4vw, 20px) clamp(16px, 5vw, 24px) clamp(20px, 6vw, 28px);
+      overflow-y: auto;
+      max-height: calc(85vh - 120px);
+    }
+
+    .event-modal-datetime {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 3vw, 14px);
+      padding: clamp(12px, 3.5vw, 16px);
+      background: var(--btn-bg);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .event-modal-datetime-icon {
+      width: clamp(38px, 10vw, 44px);
+      height: clamp(38px, 10vw, 44px);
+      min-width: clamp(38px, 10vw, 44px);
+      background: var(--btn-hover);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .event-modal-datetime-icon svg {
+      width: clamp(18px, 5vw, 22px);
+      height: clamp(18px, 5vw, 22px);
+      fill: var(--text-color);
+    }
+
+    .event-modal-datetime-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .event-modal-add-cal-btn {
+      width: clamp(32px, 8vw, 36px);
+      height: clamp(32px, 8vw, 36px);
+      min-width: clamp(32px, 8vw, 36px);
+      border: none;
+      background: var(--btn-hover);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .event-modal-add-cal-btn:hover {
+      background: var(--btn-border);
+    }
+
+    .event-modal-add-cal-btn svg {
+      width: clamp(14px, 4vw, 18px);
+      height: clamp(14px, 4vw, 18px);
+      fill: var(--accent);
+    }
+
+    .event-modal-add-cal-btn.added {
+      background: #22c55e;
+    }
+
+    .event-modal-add-cal-btn.added svg {
+      fill: #fff;
+    }
+
+    .event-modal-date {
+      font-size: clamp(13px, 3.5vw, 15px);
+      font-weight: 600;
+      color: var(--text-color);
+      margin-bottom: 2px;
+      white-space: nowrap;
+    }
+
+    .event-modal-time {
+      font-size: clamp(12px, 3.2vw, 14px);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .event-modal-location {
+      display: none;
+      padding: clamp(12px, 3.5vw, 16px);
+      background: var(--btn-bg);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .event-modal-location.visible {
+      display: block;
+    }
+
+    .event-modal-location-header {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 3vw, 14px);
+    }
+
+    .event-modal-location-icon {
+      width: clamp(38px, 10vw, 44px);
+      height: clamp(38px, 10vw, 44px);
+      min-width: clamp(38px, 10vw, 44px);
+      background: #ea4335;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .event-modal-location-icon svg {
+      width: clamp(18px, 5vw, 22px);
+      height: clamp(18px, 5vw, 22px);
+      fill: #fff;
+    }
+
+    .event-modal-location-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .event-modal-location-label {
+      font-size: clamp(10px, 2.8vw, 12px);
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .event-modal-location-address {
+      font-size: clamp(12px, 3.2vw, 14px);
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .event-modal-copy-btn {
+      width: clamp(32px, 8vw, 36px);
+      height: clamp(32px, 8vw, 36px);
+      min-width: clamp(32px, 8vw, 36px);
+      border: none;
+      background: var(--btn-hover);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .event-modal-copy-btn:hover {
+      background: var(--btn-border);
+    }
+
+    .event-modal-copy-btn svg {
+      width: clamp(14px, 4vw, 18px);
+      height: clamp(14px, 4vw, 18px);
+      fill: var(--accent);
+    }
+
+    .event-modal-copy-btn.copied {
+      background: #22c55e;
+    }
+
+    .event-modal-copy-btn.copied svg {
+      fill: #fff;
+    }
+
+    .event-modal-location-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .event-modal-map-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: clamp(11px, 3vw, 13px);
+      font-weight: 500;
+      white-space: nowrap;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .event-modal-map-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .event-modal-map-btn svg {
+      width: clamp(14px, 3.5vw, 16px);
+      height: clamp(14px, 3.5vw, 16px);
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    .event-modal-map-btn.apple svg {
+      transform: translateY(-1px);
+    }
+
+    .event-modal-map-btn.apple {
+      background: #000;
+      color: #fff;
+    }
+
+    [data-theme="dark"] .event-modal-map-btn.apple {
+      background: #333;
+    }
+
+    .event-modal-map-btn.google {
+      background: #4285f4;
+      color: #fff;
+    }
+
+    .event-modal-description-section {
+      display: none;
+    }
+
+    .event-modal-description-section.visible {
+      display: block;
+    }
+
+    .event-modal-description-label {
+      font-size: clamp(10px, 2.8vw, 12px);
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .event-modal-description {
+      font-size: clamp(12px, 3.2vw, 14px);
+      line-height: 1.6;
+      color: var(--text-color);
+      white-space: pre-wrap;
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--btn-hover);
+      transform: scale(1.05);
+    }
+
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--text-color);
+      transition: fill 0.3s ease;
+    }
+
+    /* Default: show moon (for switching to dark) */
+    .theme-toggle .sun-icon {
+      display: none;
+    }
+
+    .theme-toggle .moon-icon {
+      display: block;
+    }
+
+    /* When system prefers dark and no manual override */
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) .theme-toggle .sun-icon {
+        display: block;
+      }
+      html:not([data-theme]) .theme-toggle .moon-icon {
+        display: none;
+      }
+    }
+
+    /* Manual dark mode: show sun (for switching to light) */
+    [data-theme="dark"] .theme-toggle .sun-icon {
+      display: block;
+    }
+
+    [data-theme="dark"] .theme-toggle .moon-icon {
+      display: none;
+    }
+
+    /* Manual light mode: show moon (for switching to dark) */
+    [data-theme="light"] .theme-toggle .sun-icon {
+      display: none;
+    }
+
+    [data-theme="light"] .theme-toggle .moon-icon {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-bg" id="hero-bg"></div>
+
+  <!-- Theme Toggle Button -->
+  <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+    <svg class="sun-icon" viewBox="0 0 24 24">
+      <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 000-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+    </svg>
+    <svg class="moon-icon" viewBox="0 0 24 24">
+      <path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+    </svg>
+  </button>
+
+  <main>
+  <div class="container">
+    <div class="profile">
+      <img src="avatar.webp" alt="Solid Foundation Texas" class="profile-image" fetchpriority="high">
+      <h1>Solid Foundation Texas</h1>
+      <p class="tagline">Passionately proclaiming uncompromising Truth</p>
+    </div>
+
+    <div class="links">
+      <a href="https://solidfoundationtx.com" class="link-btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+        </svg>
+        Church Website
+      </a>
+
+      <a href="https://app.timelychurch.com/c/solid-foundation-texas/calendar" class="link-btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/>
+        </svg>
+        Events
+      </a>
+
+      <button class="link-btn" id="donate-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        Donate
+      </button>
+
+      <div class="socials-section">
+        <p class="socials-label">Follow Us</p>
+        <div class="socials-grid">
+          <a href="https://www.instagram.com/solidfoundationtexas/" class="social-btn instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            Instagram
+          </a>
+          <a href="https://www.facebook.com/solidfoundationtx" class="social-btn facebook" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            Facebook
+          </a>
+          <a href="https://www.youtube.com/@SolidFoundationTx" class="social-btn youtube" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            YouTube
+          </a>
+          <a href="https://www.threads.com/@solidfoundationtexas" class="social-btn threads" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="currentColor">
+              <path d="M6.321 6.016c-.27-.18-1.166-.802-1.166-.802.756-1.081 1.753-1.502 3.132-1.502.975 0 1.803.327 2.394.948s.928 1.509 1.005 2.644q.492.207.905.484c1.109.745 1.719 1.86 1.719 3.137 0 2.716-2.226 5.075-6.256 5.075C4.594 16 1 13.987 1 7.994 1 2.034 4.482 0 8.044 0 9.69 0 13.55.243 15 5.036l-1.36.353C12.516 1.974 10.163 1.43 8.006 1.43c-3.565 0-5.582 2.171-5.582 6.79 0 4.143 2.254 6.343 5.63 6.343 2.777 0 4.847-1.443 4.847-3.556 0-1.438-1.208-2.127-1.27-2.127-.236 1.234-.868 3.31-3.644 3.31-1.618 0-3.013-1.118-3.013-2.582 0-2.09 1.984-2.847 3.55-2.847.586 0 1.294.04 1.663.114 0-.637-.54-1.728-1.9-1.728-1.25 0-1.566.405-1.967.868ZM8.716 8.19c-2.04 0-2.304.87-2.304 1.416 0 .878 1.043 1.168 1.6 1.168 1.02 0 2.067-.282 2.232-2.423a6.2 6.2 0 0 0-1.528-.161"/>
+            </svg>
+            Threads
+          </a>
+        </div>
+      </div>
+
+      <!-- Upcoming Event Section -->
+      <div class="events-section" id="events-section">
+        <p class="events-label">Upcoming Event</p>
+        <div class="event-card" id="event-card">
+          <div class="event-card-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/>
+            </svg>
+          </div>
+          <div class="event-card-content">
+            <div class="event-card-title" id="event-title">Loading...</div>
+            <div class="event-card-time" id="event-time"></div>
+          </div>
+          <div class="event-card-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7M7 7h10v10"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-box">
+        <span>Questions? Contact us!</span>
+        <a href="tel:+18302068100">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          (830) 206-8100
+        </a>
+      </div>
+    </div>
+
+    <div class="carousel" id="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-slides" id="carousel-slides">
+          <div class="carousel-slide">
+            <img src="slide1.webp" alt="Children's Ministry Conference 2026 — Heart of a Teacher, with guest speaker Dr. Sherry Ifft. Friday, August 28, 6:00–9:00 PM and Saturday, August 29, 10:00 AM–5:00 PM. Register by August 10th. 1303 Potthast Dr, New Braunfels, TX 78130.">
+          </div>
+        </div>
+        <a href="https://www.instagram.com/p/DbMMjAepy3f/" class="carousel-link-overlay" target="_blank" rel="noopener" aria-label="View post on Instagram"></a>
+        <div class="carousel-nav prev hidden" id="nav-prev">
+          <div class="carousel-btn">
+            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+          </div>
+        </div>
+        <div class="carousel-nav next hidden" id="nav-next">
+          <div class="carousel-btn">
+            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <!-- Donate Modal -->
+  <div class="modal-overlay" id="donate-modal">
+    <div class="modal">
+      <button class="modal-close" id="modal-close" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <h2>Support Our Ministry</h2>
+      <p>Choose your preferred payment method</p>
+      <div class="donate-options">
+        <a href="https://cash.app/$solidfoundationtexas" class="donate-card cashapp" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.59 3.475a5.1 5.1 0 00-3.05-3.05c-1.31-.42-2.5-.42-4.92-.42H8.36c-2.4 0-3.61 0-4.9.4a5.1 5.1 0 00-3.05 3.06C0 4.765 0 5.965 0 8.365v7.27c0 2.41 0 3.6.4 4.9a5.1 5.1 0 003.05 3.05c1.3.41 2.5.41 4.9.41h7.28c2.41 0 3.61 0 4.9-.4a5.1 5.1 0 003.06-3.06c.41-1.3.41-2.5.41-4.9v-7.25c0-2.41 0-3.61-.41-4.91zm-6.17 4.63l-.93.93a.5.5 0 01-.67.01 5 5 0 00-3.22-1.18c-.97 0-1.94.32-1.94 1.21 0 .9 1.04 1.2 2.24 1.65 2.1.7 3.84 1.58 3.84 3.64 0 2.24-1.74 3.78-4.58 3.95l-.26 1.2a.49.49 0 01-.48.39H9.63l-.09-.01a.5.5 0 01-.38-.59l.28-1.27a6.54 6.54 0 01-2.88-1.57v-.01a.48.48 0 010-.68l1-.97a.49.49 0 01.67 0c.91.86 2.13 1.34 3.39 1.32 1.3 0 2.17-.55 2.17-1.42 0-.87-.88-1.1-2.54-1.72-1.76-.63-3.43-1.52-3.43-3.6 0-2.42 2.01-3.6 4.39-3.71l.25-1.23a.48.48 0 01.48-.38h1.78l.1.01c.26.06.43.31.37.57l-.27 1.37c.9.3 1.75.77 2.48 1.39l.02.02c.19.2.19.5 0 .68z"/>
+          </svg>
+          <span class="donate-card-text">
+            <span class="donate-card-title">Cash App</span>
+            <span class="donate-card-sub">$solidfoundationtexas</span>
+          </span>
+          <svg class="donate-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </a>
+        <div class="donate-card zelle-card">
+          <div class="zelle-card-header">
+            <span class="zelle-badge">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13.559 24h-2.841a.483.483 0 0 1-.483-.483v-2.765H5.638a.667.667 0 0 1-.666-.666v-2.234a.67.67 0 0 1 .142-.412l8.139-10.382h-7.25a.667.667 0 0 1-.667-.667V3.914c0-.367.299-.666.666-.666h4.23V.483c0-.266.217-.483.483-.483h2.841c.266 0 .483.217.483.483v2.765h4.323c.367 0 .666.299.666.666v2.137a.67.67 0 0 1-.141.41l-8.19 10.481h7.665c.367 0 .666.299.666.666v2.477a.667.667 0 0 1-.666.667h-4.32v2.765a.483.483 0 0 1-.483.483Z"/>
+              </svg>
+            </span>
+            <span class="donate-card-text">
+              <span class="donate-card-title">Zelle</span>
+              <span class="donate-card-sub">Tap the email below to copy</span>
+            </span>
+          </div>
+          <button class="zelle-email-btn" id="zelle-email-btn" type="button" title="Copy email">
+            <span id="zelle-email-text">office@sftmail.org</span>
+            <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+          <p class="zelle-info-hint">Registered as Solid Foundation Texas</p>
+        </div>
+        <a href="https://solidfoundationtx.com/give" class="donate-card card" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="4" width="22" height="16" rx="2"></rect>
+            <line x1="1" y1="10" x2="23" y2="10"></line>
+          </svg>
+          <span class="donate-card-text">
+            <span class="donate-card-title">Card</span>
+            <span class="donate-card-sub">Give securely online</span>
+          </span>
+          <svg class="donate-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event Modal -->
+  <div class="event-modal-overlay" id="event-modal">
+    <div class="event-modal">
+      <button class="event-modal-close" id="event-modal-close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="event-modal-header">
+        <h2 class="event-modal-title" id="modal-title"></h2>
+      </div>
+
+      <div class="event-modal-body">
+        <div class="event-modal-datetime">
+          <div class="event-modal-datetime-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/>
+            </svg>
+          </div>
+          <div class="event-modal-datetime-content">
+            <div class="event-modal-date" id="modal-date"></div>
+            <div class="event-modal-time" id="modal-time"></div>
+          </div>
+          <button class="event-modal-add-cal-btn" id="add-to-calendar-btn" title="Add to calendar">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="event-modal-location" id="modal-location-section">
+          <div class="event-modal-location-header">
+            <div class="event-modal-location-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+            </div>
+            <div class="event-modal-location-content">
+              <div class="event-modal-location-label">Event Location</div>
+              <div class="event-modal-location-address" id="modal-location"></div>
+            </div>
+            <button class="event-modal-copy-btn" id="copy-location-btn" title="Copy address">
+              <svg viewBox="0 0 24 24">
+                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="event-modal-location-actions">
+            <a class="event-modal-map-btn apple" id="apple-maps-link" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16">
+                <path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516s1.52.087 2.475-1.258.762-2.391.728-2.43m3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422s1.675-2.789 1.698-2.854-.597-.79-1.254-1.157a3.7 3.7 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56s.625 1.924 1.273 2.796c.576.984 1.34 1.667 1.659 1.899s1.219.386 1.843.067c.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758q.52-1.185.473-1.282"/>
+              </svg>
+              Apple Maps
+            </a>
+            <a class="event-modal-map-btn google" id="google-maps-link" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="event-modal-description-section" id="modal-description-section">
+          <div class="event-modal-description-label">Details</div>
+          <div class="event-modal-description" id="modal-description"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Solid Foundation Texas
+  </footer>
+
+  <script>
+    // Parallax effect for hero background
+    const heroBg = document.getElementById('hero-bg');
+    let ticking = false;
+
+    function updateParallax() {
+      const scrollY = window.scrollY;
+      const parallaxOffset = scrollY * 0.5;
+      heroBg.style.setProperty('--parallax-offset', `${parallaxOffset}px`);
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // Hide carousel after Aug 28, 2026 9:00 PM Central Time
+    const expireDate = new Date('2026-08-28T21:00:00-05:00');
+    if (new Date() > expireDate) {
+      document.getElementById('carousel').style.display = 'none';
+    }
+
+    // Carousel functionality
+    const slides = document.getElementById('carousel-slides');
+    const dots = document.querySelectorAll('.carousel-dot');
+    const navPrev = document.getElementById('nav-prev');
+    const navNext = document.getElementById('nav-next');
+    const totalSlides = 1;
+    let current = 0;
+
+    function goToSlide(index) {
+      current = index;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+
+      // Show/hide nav buttons
+      navPrev.classList.toggle('hidden', current === 0);
+      navNext.classList.toggle('hidden', current === totalSlides - 1);
+    }
+
+    // Nav button clicks
+    navPrev.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (current > 0) goToSlide(current - 1);
+    });
+
+    navNext.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (current < totalSlides - 1) goToSlide(current + 1);
+    });
+
+    // Dot clicks
+    dots.forEach(dot => {
+      dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        goToSlide(parseInt(dot.dataset.index));
+      });
+    });
+
+    // Touch swipe support
+    let touchStartX = 0;
+    const carouselEl = document.getElementById('carousel');
+
+    carouselEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    carouselEl.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].clientX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0 && current < totalSlides - 1) goToSlide(current + 1);
+        else if (diff < 0 && current > 0) goToSlide(current - 1);
+      }
+    }, { passive: true });
+
+    // Donate Modal functionality
+    const donateBtn = document.getElementById('donate-btn');
+    const donateModal = document.getElementById('donate-modal');
+    const modalClose = document.getElementById('modal-close');
+
+    donateBtn.addEventListener('click', () => {
+      donateModal.classList.add('active');
+    });
+
+    modalClose.addEventListener('click', closeDonateModal);
+
+    donateModal.addEventListener('click', (e) => {
+      if (e.target === donateModal) {
+        closeDonateModal();
+      }
+    });
+
+    // Deep link: sft.church/#donate or sft.church/?donate opens the modal (QR-friendly)
+    if (window.location.hash === '#donate' || new URLSearchParams(window.location.search).has('donate')) {
+      donateModal.classList.add('active');
+    }
+
+    // Zelle: show the email to send to (Zelle has no payment links)
+    const ZELLE_EMAIL = 'office@sftmail.org';
+    const zelleEmailBtn = document.getElementById('zelle-email-btn');
+    const zelleEmailText = document.getElementById('zelle-email-text');
+    let zelleCopyTimer = null;
+
+    function resetZelleCopyState() {
+      clearTimeout(zelleCopyTimer);
+      zelleEmailBtn.classList.remove('copied');
+      zelleEmailText.textContent = ZELLE_EMAIL;
+    }
+
+    function closeDonateModal() {
+      donateModal.classList.remove('active');
+      resetZelleCopyState();
+    }
+
+    zelleEmailBtn.addEventListener('click', () => {
+      const copied = () => {
+        clearTimeout(zelleCopyTimer);
+        zelleEmailBtn.classList.add('copied');
+        zelleEmailText.textContent = 'Copied!';
+        zelleCopyTimer = setTimeout(resetZelleCopyState, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ZELLE_EMAIL).then(copied);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = ZELLE_EMAIL;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        copied();
+      }
+    });
+
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+
+    function getSystemTheme() {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+    }
+
+    // Initialize theme from system preference
+    setTheme(getSystemTheme());
+
+    // Toggle theme on button click (temporary override until OS changes)
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      setTheme(newTheme);
+    });
+
+    // Listen for system theme changes and update accordingly
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      setTheme(e.matches ? 'dark' : 'light');
+    });
+
+    // Upcoming Event functionality
+    function formatEventTime(start, end) {
+      const options = { weekday: 'short', month: 'short', day: 'numeric' };
+      const timeOptions = { hour: 'numeric', minute: '2-digit' };
+
+      const dateStr = start.toLocaleDateString('en-US', options);
+      const startTime = start.toLocaleTimeString('en-US', timeOptions);
+      const endTime = end ? end.toLocaleTimeString('en-US', timeOptions) : '';
+
+      if (endTime) {
+        return `${dateStr} · ${startTime} - ${endTime}`;
+      }
+      return `${dateStr} · ${startTime}`;
+    }
+
+    function formatModalDate(start) {
+      const options = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
+      return start.toLocaleDateString('en-US', options);
+    }
+
+    function formatModalTime(start, end) {
+      const timeOptions = { hour: 'numeric', minute: '2-digit' };
+      const startTime = start.toLocaleTimeString('en-US', timeOptions);
+      const endTime = end ? end.toLocaleTimeString('en-US', timeOptions) : '';
+
+      if (endTime) {
+        return `${startTime} - ${endTime}`;
+      }
+      return startTime;
+    }
+
+    let currentEvent = null;
+
+    async function loadUpcomingEvent() {
+      try {
+        const response = await fetch('event.json');
+        if (!response.ok) throw new Error('Failed to fetch event data');
+
+        const event = await response.json();
+        if (!event) return;
+
+        currentEvent = {
+          ...event,
+          start: new Date(event.start),
+          end: event.end ? new Date(event.end) : null
+        };
+
+        const now = new Date();
+
+        if (currentEvent.start < now && (!currentEvent.end || currentEvent.end < now)) {
+          return;
+        }
+
+        const eventsSection = document.getElementById('events-section');
+        const eventCard = document.getElementById('event-card');
+        const eventTitle = document.getElementById('event-title');
+        const eventTime = document.getElementById('event-time');
+
+        // Clean up the title (remove SFT prefix)
+        const cleanTitle = currentEvent.summary.replace(/^SFT\s*-?\s*/i, '');
+        eventTitle.textContent = cleanTitle;
+        eventTime.textContent = formatEventTime(currentEvent.start, currentEvent.end);
+        eventsSection.classList.add('loaded');
+        eventCard.classList.add('loaded');
+
+        if (currentEvent.location || currentEvent.description) {
+          eventCard.classList.add('clickable');
+        }
+      } catch (error) {
+        // Silently fail if event data can't be loaded
+      }
+    }
+
+    // Event Modal
+    const eventCard = document.getElementById('event-card');
+    const eventModal = document.getElementById('event-modal');
+    const eventModalClose = document.getElementById('event-modal-close');
+
+    eventCard.addEventListener('click', () => {
+      if (!currentEvent) return;
+      if (!currentEvent.location && !currentEvent.description) return;
+
+      const title = currentEvent.summary.replace(/^SFT\s*-?\s*/i, '');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-date').textContent = formatModalDate(currentEvent.start);
+      document.getElementById('modal-time').textContent = formatModalTime(currentEvent.start, currentEvent.end);
+
+      const locationSection = document.getElementById('modal-location-section');
+      const locationEl = document.getElementById('modal-location');
+      const appleMapsLink = document.getElementById('apple-maps-link');
+      const googleMapsLink = document.getElementById('google-maps-link');
+
+      if (currentEvent.location) {
+        const encodedLocation = encodeURIComponent(currentEvent.location);
+        appleMapsLink.href = 'https://maps.apple.com/?q=' + encodedLocation;
+        googleMapsLink.href = 'https://maps.google.com/maps?q=' + encodedLocation;
+
+        const locationParts = currentEvent.location.split('-');
+        const addressOnly = locationParts.length > 1
+          ? locationParts.slice(1).join('-').trim()
+          : currentEvent.location;
+
+        locationEl.textContent = addressOnly;
+        locationSection.classList.add('visible');
+        locationSection.dataset.location = addressOnly;
+      } else {
+        locationSection.classList.remove('visible');
+      }
+
+      const descSection = document.getElementById('modal-description-section');
+      const descEl = document.getElementById('modal-description');
+      if (currentEvent.description) {
+        descEl.textContent = currentEvent.description;
+        descSection.classList.add('visible');
+      } else {
+        descSection.classList.remove('visible');
+      }
+
+      eventModal.classList.add('active');
+    });
+
+    document.getElementById('copy-location-btn').addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const locationSection = document.getElementById('modal-location-section');
+      const location = locationSection.dataset.location;
+      if (!location) return;
+
+      try {
+        await navigator.clipboard.writeText(location);
+        const btn = e.currentTarget;
+        btn.classList.add('copied');
+        setTimeout(() => btn.classList.remove('copied'), 1500);
+      } catch (err) {
+        const textarea = document.createElement('textarea');
+        textarea.value = location;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+    });
+
+    document.getElementById('add-to-calendar-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!currentEvent) return;
+
+      const formatICSDate = (date) => {
+        return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+      };
+
+      const escapeICS = (str) => {
+        if (!str) return '';
+        return str.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+      };
+
+      const start = formatICSDate(currentEvent.start);
+      const end = currentEvent.end ? formatICSDate(currentEvent.end) : formatICSDate(new Date(currentEvent.start.getTime() + 3600000));
+      const title = escapeICS(currentEvent.summary);
+      const location = escapeICS(currentEvent.location || '');
+      const description = escapeICS(currentEvent.description || '');
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Solid Foundation Texas//Event//EN',
+        'BEGIN:VEVENT',
+        `DTSTART:${start}`,
+        `DTEND:${end}`,
+        `SUMMARY:${title}`,
+        location ? `LOCATION:${location}` : '',
+        description ? `DESCRIPTION:${description}` : '',
+        `UID:${Date.now()}@sft.church`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].filter(line => line).join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${currentEvent.summary.replace(/[^a-z0-9]/gi, '_')}.ics`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      const btn = e.currentTarget;
+      btn.classList.add('added');
+      setTimeout(() => btn.classList.remove('added'), 1500);
+    });
+
+    eventModalClose.addEventListener('click', () => {
+      eventModal.classList.remove('active');
+    });
+
+    eventModal.addEventListener('click', (e) => {
+      if (e.target === eventModal) {
+        eventModal.classList.remove('active');
+      }
+    });
+
+    loadUpcomingEvent();
+  </script>
+</body>
+</html>

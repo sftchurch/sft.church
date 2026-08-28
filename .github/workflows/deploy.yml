@@ -1,0 +1,91 @@
+# Build & deploy sft.church
+#
+# On every push to main, on a schedule, or by hand:
+#   1. download the church calendar (iCal)
+#   2. pick the next "SFT - …" event  → event.json      (scripts/fetch-events.js)
+#   3. assemble the static site        → dist/          (scripts/build.js)
+#   4. upload dist/ to Cloudflare Pages                  (wrangler)
+#
+# Nothing is committed back to the repo. If the calendar fetch fails, the run
+# fails BEFORE the deploy step, so the previous deploy stays live.
+#
+# Configure without editing this file (repo Settings → Secrets and variables → Actions):
+#   secrets  CLOUDFLARE_API_TOKEN     API token with "Cloudflare Pages: Edit"  (required to deploy)
+#            CLOUDFLARE_ACCOUNT_ID    the Cloudflare account that owns the Pages project
+#   vars     CF_PAGES_PROJECT         Pages project name (created on first run)  default: sft-church-web
+#            ICAL_URL                 public iCal feed URL                       default: the SFT calendar
+#            EVENT_TITLE_PREFIXES     comma-separated title prefixes to show     default: "SFT - ,SFT-"
+#            RUNNER_LABEL             runner to use                              default: ubuntu-latest
+
+name: Build & deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Times are UTC. 12:00 UTC = 6 AM Central (7 AM during daylight time).
+    - cron: '0 12 * * 0'    # Sunday
+    - cron: '0 12 * * 1'    # Monday
+    - cron: '0 12 * * 5'    # Friday
+    - cron: '0 12 */2 * *'  # every other day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  ICAL_URL: ${{ vars.ICAL_URL || 'https://app.timelychurch.com/c/solid-foundation-texas/calendar.ics' }}
+  EVENT_TITLE_PREFIXES: ${{ vars.EVENT_TITLE_PREFIXES || 'SFT - ,SFT-' }}
+  CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT || 'sft-church-web' }}
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+jobs:
+  build-deploy:
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch the calendar feed
+        run: |
+          curl -fsS --retry 3 --retry-delay 5 \
+            -A "sft.church-bot/1.0 (+https://github.com/sftchurch/sft.church)" \
+            "$ICAL_URL" -o calendar.ics
+          echo "fetched $(wc -c < calendar.ics) bytes, $(grep -c '^BEGIN:VEVENT' calendar.ics) events"
+
+      - name: Pick the next event → event.json
+        # Exits 1 if the feed has 0 events (e.g. an error page came back), which stops the run here.
+        run: |
+          node scripts/fetch-events.js
+          echo "event.json:" && cat event.json
+
+      - name: Assemble the site → dist/
+        run: node scripts/build.js
+
+      - name: Deploy to Cloudflare Pages
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Create the Pages project the first time (no-op once it exists).
+          preCommands: wrangler pages project create "$CF_PAGES_PROJECT" --production-branch=main 2>/dev/null || true
+          command: pages deploy dist --project-name="$CF_PAGES_PROJECT" --branch=main --commit-dirty=true
+
+      - name: Deploy skipped (no CLOUDFLARE_API_TOKEN)
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::notice::Site built in dist/ but not deployed — add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets to deploy (see README)."

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Give | Solid Foundation Texas</title>
+  <meta name="description" content="Give to Solid Foundation Texas — Cash App, Zelle, or card.">
+  <meta name="author" content="Solid Foundation Texas">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sft.church/give">
+  <meta property="og:title" content="Give — Solid Foundation Texas">
+  <meta property="og:description" content="Support our ministry with Cash App, Zelle, or card.">
+  <meta property="og:image" content="https://sft.church/og-image.png?v=2">
+
+  <style>
+    :root {
+      --bg-color: #f8f9fa;
+      --text-color: #1a1a1a;
+      --btn-bg: #ffffff;
+      --btn-border: #e0e0e0;
+      --accent: #4a5568;
+      --tagline-color: #a0a0a0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-color: #121212;
+        --text-color: #e4e4e4;
+        --btn-bg: #1e1e1e;
+        --btn-border: #333333;
+        --accent: #9ca3af;
+        --tagline-color: #888888;
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 24px;
+      position: relative;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background-image: url('/hero-bg.webp');
+      background-size: cover;
+      background-position: center calc(var(--parallax-offset, 0px));
+      background-repeat: no-repeat;
+      opacity: 0.25;
+      mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+      will-change: background-position;
+    }
+
+    /* Gradually raise bg image from 700px to 1250px */
+    @media (min-width: 700px) and (max-width: 1249px) {
+      .hero-bg {
+        background-position: center calc((100vw - 700px) * -0.22 + var(--parallax-offset, 0px));
+      }
+    }
+
+    /* Max raise at 1250px and above */
+    @media (min-width: 1250px) {
+      .hero-bg {
+        background-position: center calc(-120px + var(--parallax-offset, 0px));
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .profile-image {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      margin: 0 auto 16px;
+      object-fit: cover;
+    }
+
+    .profile h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .profile h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .profile .subtitle {
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    .donate-options {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .donate-card {
+      border-radius: 14px;
+      text-align: left;
+    }
+
+    .donate-card.cashapp,
+    .donate-card.card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .donate-card.cashapp {
+      background: #00D632;
+    }
+
+    .donate-card.card {
+      background: #2563EB;
+    }
+
+    .donate-card.cashapp:hover,
+    .donate-card.card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .donate-card.cashapp > svg,
+    .donate-card.card > svg {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .donate-card-text {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .donate-card-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .donate-card-sub {
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .donate-card-arrow {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    .donate-card.zelle-card {
+      padding: 18px 20px;
+      background: rgba(109, 30, 212, 0.07);
+      border: 1px solid rgba(109, 30, 212, 0.22);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .donate-card.zelle-card {
+        background: rgba(146, 102, 226, 0.14);
+        border-color: rgba(146, 102, 226, 0.35);
+      }
+    }
+
+    .zelle-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .zelle-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #6D1ED4;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .zelle-badge svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .zelle-card .donate-card-sub {
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    .zelle-email-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba(109, 30, 212, 0.3);
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--text-color);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .zelle-email-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .zelle-email-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .zelle-email-btn .check-icon {
+      display: none;
+    }
+
+    .zelle-email-btn.copied {
+      border-color: #16a34a;
+    }
+
+    .zelle-email-btn.copied .copy-icon {
+      display: none;
+    }
+
+    .zelle-email-btn.copied .check-icon {
+      display: block;
+    }
+
+    .zelle-email-btn.copied svg {
+      color: #16a34a;
+    }
+
+    .zelle-card .zelle-info-hint {
+      font-size: 12px;
+      color: var(--tagline-color);
+      margin: 10px 0 0;
+      text-align: center;
+    }
+
+    .home-link {
+      display: block;
+      text-align: center;
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--tagline-color);
+      text-decoration: none;
+    }
+
+    .home-link:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-bg" id="hero-bg"></div>
+
+  <div class="container">
+    <div class="profile">
+      <img src="/avatar.webp" alt="Solid Foundation Texas" class="profile-image" fetchpriority="high">
+      <h1>Solid Foundation Texas</h1>
+      <h2>Support Our Ministry</h2>
+      <p class="subtitle">Choose your preferred payment method</p>
+    </div>
+
+    <div class="donate-options">
+      <a href="https://cash.app/$solidfoundationtexas" class="donate-card cashapp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.59 3.475a5.1 5.1 0 00-3.05-3.05c-1.31-.42-2.5-.42-4.92-.42H8.36c-2.4 0-3.61 0-4.9.4a5.1 5.1 0 00-3.05 3.06C0 4.765 0 5.965 0 8.365v7.27c0 2.41 0 3.6.4 4.9a5.1 5.1 0 003.05 3.05c1.3.41 2.5.41 4.9.41h7.28c2.41 0 3.61 0 4.9-.4a5.1 5.1 0 003.06-3.06c.41-1.3.41-2.5.41-4.9v-7.25c0-2.41 0-3.61-.41-4.91zm-6.17 4.63l-.93.93a.5.5 0 01-.67.01 5 5 0 00-3.22-1.18c-.97 0-1.94.32-1.94 1.21 0 .9 1.04 1.2 2.24 1.65 2.1.7 3.84 1.58 3.84 3.64 0 2.24-1.74 3.78-4.58 3.95l-.26 1.2a.49.49 0 01-.48.39H9.63l-.09-.01a.5.5 0 01-.38-.59l.28-1.27a6.54 6.54 0 01-2.88-1.57v-.01a.48.48 0 010-.68l1-.97a.49.49 0 01.67 0c.91.86 2.13 1.34 3.39 1.32 1.3 0 2.17-.55 2.17-1.42 0-.87-.88-1.1-2.54-1.72-1.76-.63-3.43-1.52-3.43-3.6 0-2.42 2.01-3.6 4.39-3.71l.25-1.23a.48.48 0 01.48-.38h1.78l.1.01c.26.06.43.31.37.57l-.27 1.37c.9.3 1.75.77 2.48 1.39l.02.02c.19.2.19.5 0 .68z"/>
+        </svg>
+        <span class="donate-card-text">
+          <span class="donate-card-title">Cash App</span>
+          <span class="donate-card-sub">$solidfoundationtexas</span>
+        </span>
+        <svg class="donate-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17L17 7"></path>
+          <path d="M7 7h10v10"></path>
+        </svg>
+      </a>
+
+      <div class="donate-card zelle-card">
+        <div class="zelle-card-header">
+          <span class="zelle-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13.559 24h-2.841a.483.483 0 0 1-.483-.483v-2.765H5.638a.667.667 0 0 1-.666-.666v-2.234a.67.67 0 0 1 .142-.412l8.139-10.382h-7.25a.667.667 0 0 1-.667-.667V3.914c0-.367.299-.666.666-.666h4.23V.483c0-.266.217-.483.483-.483h2.841c.266 0 .483.217.483.483v2.765h4.323c.367 0 .666.299.666.666v2.137a.67.67 0 0 1-.141.41l-8.19 10.481h7.665c.367 0 .666.299.666.666v2.477a.667.667 0 0 1-.666.667h-4.32v2.765a.483.483 0 0 1-.483.483Z"/>
+            </svg>
+          </span>
+          <span class="donate-card-text">
+            <span class="donate-card-title">Zelle</span>
+            <span class="donate-card-sub">Tap the email below to copy</span>
+          </span>
+        </div>
+        <button class="zelle-email-btn" id="zelle-email-btn" type="button" title="Copy email">
+          <span id="zelle-email-text">office@sftmail.org</span>
+          <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </button>
+        <p class="zelle-info-hint">Registered as Solid Foundation Texas</p>
+      </div>
+
+      <a href="https://solidfoundationtx.com/give" class="donate-card card" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="4" width="22" height="16" rx="2"></rect>
+          <line x1="1" y1="10" x2="23" y2="10"></line>
+        </svg>
+        <span class="donate-card-text">
+          <span class="donate-card-title">Card</span>
+          <span class="donate-card-sub">Give securely online</span>
+        </span>
+        <svg class="donate-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17L17 7"></path>
+          <path d="M7 7h10v10"></path>
+        </svg>
+      </a>
+    </div>
+
+    <a href="/" class="home-link">sft.church</a>
+  </div>
+
+  <script>
+    // Parallax effect for hero background
+    const heroBg = document.getElementById('hero-bg');
+    let ticking = false;
+
+    function updateParallax() {
+      const scrollY = window.scrollY;
+      const parallaxOffset = scrollY * 0.5;
+      heroBg.style.setProperty('--parallax-offset', `${parallaxOffset}px`);
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // Zelle: show the email to send to (Zelle has no payment links)
+    const ZELLE_EMAIL = 'office@sftmail.org';
+    const zelleEmailBtn = document.getElementById('zelle-email-btn');
+    const zelleEmailText = document.getElementById('zelle-email-text');
+    let zelleCopyTimer = null;
+
+    function resetZelleCopyState() {
+      clearTimeout(zelleCopyTimer);
+      zelleEmailBtn.classList.remove('copied');
+      zelleEmailText.textContent = ZELLE_EMAIL;
+    }
+
+    zelleEmailBtn.addEventListener('click', () => {
+      const copied = () => {
+        clearTimeout(zelleCopyTimer);
+        zelleEmailBtn.classList.add('copied');
+        zelleEmailText.textContent = 'Copied!';
+        zelleCopyTimer = setTimeout(resetZelleCopyState, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ZELLE_EMAIL).then(copied);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = ZELLE_EMAIL;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        copied();
+      }
+    });
+  </script>
+</body>
+</html>

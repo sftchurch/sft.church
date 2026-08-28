@@ -1,0 +1,17 @@
+{
+  "name": "sft.church",
+  "private": true,
+  "description": "Solid Foundation Texas link-in-bio site: static HTML plus a GitHub Action that fills in the next church event and deploys to Cloudflare Pages",
+  "scripts": {
+    "fetch": "curl -fsS --retry 3 -A 'sft.church-bot/1.0 (+https://github.com/sftchurch/sft.church)' \"${ICAL_URL:-https://app.timelychurch.com/c/solid-foundation-texas/calendar.ics}\" -o calendar.ics && node scripts/fetch-events.js",
+    "build": "node scripts/build.js",
+    "preview": "npx --yes serve dist",
+    "start": "npm run fetch && npm run build && npm run preview"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "node-ical": "^0.26.1"
+  }
+}
