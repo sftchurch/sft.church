@@ -1634,14 +1634,8 @@
     // faster than that; any error just means "not live".
     (function () {
       const voxBtn = document.getElementById('voxlive-btn');
-      // TEMP: force the live glow for visual review while the VoxLive
-      // endpoint is not deployed yet. Revert this commit so the button only
-      // glows when the endpoint reports a live broadcast.
-      const FORCE_LIVE_PREVIEW = true;
       const POLL_MS = 30000;
       let voxTimer = null;
-
-      if (FORCE_LIVE_PREVIEW) voxBtn.classList.add('is-live');
 
       async function checkVoxLive() {
         let live = false;
@@ -1654,7 +1648,7 @@
         } catch (err) {
           // network error or endpoint not deployed yet — treat as not live
         }
-        voxBtn.classList.toggle('is-live', live || FORCE_LIVE_PREVIEW);
+        voxBtn.classList.toggle('is-live', live);
       }
 
       function startVoxPolling() {
