@@ -239,124 +239,36 @@
       margin-right: 12px;
     }
 
+    /* Live Translation button glows red while the service broadcast is live */
+    @keyframes live-glow {
+      0%, 100% {
+        background-color: rgba(220, 38, 38, 0.06);
+        box-shadow: 0 0 8px rgba(220, 38, 38, 0.35), 0 0 24px rgba(220, 38, 38, 0.15);
+      }
+      50% {
+        background-color: rgba(220, 38, 38, 0.16);
+        box-shadow: 0 0 14px rgba(220, 38, 38, 0.65), 0 0 36px rgba(220, 38, 38, 0.35);
+      }
+    }
+
+    .link-btn.is-live {
+      border-color: rgba(220, 38, 38, 0.55);
+      animation: live-glow 3s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link-btn.is-live {
+        animation: none;
+        background-color: rgba(220, 38, 38, 0.1);
+        box-shadow: 0 0 12px rgba(220, 38, 38, 0.5);
+      }
+    }
+
     footer {
       margin-top: auto;
       padding-top: 48px;
       font-size: 12px;
       color: var(--accent);
-    }
-
-    .carousel {
-      width: 100%;
-      margin-top: 24px;
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--btn-bg);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-
-    .carousel-inner {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .carousel-slides {
-      display: flex;
-      transition: transform 0.3s ease;
-    }
-
-    .carousel-slide {
-      min-width: 100%;
-      aspect-ratio: 4/5;
-    }
-
-    .carousel-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .carousel-nav {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50%;
-      display: flex;
-      align-items: center;
-      cursor: pointer;
-      z-index: 2;
-    }
-
-    .carousel-nav.prev {
-      left: 0;
-      justify-content: flex-start;
-      padding-left: 8px;
-    }
-
-    .carousel-nav.next {
-      right: 0;
-      justify-content: flex-end;
-      padding-right: 8px;
-    }
-
-    .carousel-nav.hidden {
-      display: none;
-    }
-
-    .carousel-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.9);
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-      pointer-events: none;
-    }
-
-    .carousel-btn svg {
-      width: 16px;
-      height: 16px;
-      fill: #262626;
-    }
-
-    .carousel-dots {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 6px;
-      z-index: 3;
-    }
-
-    .carousel-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.5);
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .carousel-dot.active {
-      background: #fff;
-    }
-
-    .carousel-link-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 1;
     }
 
     /* Donate Modal */
@@ -1195,6 +1107,13 @@
         Donate
       </button>
 
+      <a href="https://voxlive.app/listen/sftchurch" class="link-btn" id="voxlive-btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+        </svg>
+        Live Translation
+      </a>
+
       <div class="socials-section">
         <p class="socials-label">Follow Us</p>
         <div class="socials-grid">
@@ -1255,26 +1174,6 @@
       </div>
     </div>
 
-    <div class="carousel" id="carousel">
-      <div class="carousel-inner">
-        <div class="carousel-slides" id="carousel-slides">
-          <div class="carousel-slide">
-            <img src="slide1.webp" alt="Children's Ministry Conference 2026 — Heart of a Teacher, with guest speaker Dr. Sherry Ifft. Friday, August 28, 6:00–9:00 PM and Saturday, August 29, 10:00 AM–5:00 PM. Register by August 10th. 1303 Potthast Dr, New Braunfels, TX 78130.">
-          </div>
-        </div>
-        <a href="https://www.instagram.com/p/DbMMjAepy3f/" class="carousel-link-overlay" target="_blank" rel="noopener" aria-label="View post on Instagram"></a>
-        <div class="carousel-nav prev hidden" id="nav-prev">
-          <div class="carousel-btn">
-            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
-          </div>
-        </div>
-        <div class="carousel-nav next hidden" id="nav-next">
-          <div class="carousel-btn">
-            <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
   </main>
 
@@ -1438,69 +1337,6 @@
       if (!ticking) {
         requestAnimationFrame(updateParallax);
         ticking = true;
-      }
-    }, { passive: true });
-
-    // Hide carousel after Aug 28, 2026 9:00 PM Central Time
-    const expireDate = new Date('2026-08-28T21:00:00-05:00');
-    if (new Date() > expireDate) {
-      document.getElementById('carousel').style.display = 'none';
-    }
-
-    // Carousel functionality
-    const slides = document.getElementById('carousel-slides');
-    const dots = document.querySelectorAll('.carousel-dot');
-    const navPrev = document.getElementById('nav-prev');
-    const navNext = document.getElementById('nav-next');
-    const totalSlides = 1;
-    let current = 0;
-
-    function goToSlide(index) {
-      current = index;
-      slides.style.transform = `translateX(-${index * 100}%)`;
-      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
-
-      // Show/hide nav buttons
-      navPrev.classList.toggle('hidden', current === 0);
-      navNext.classList.toggle('hidden', current === totalSlides - 1);
-    }
-
-    // Nav button clicks
-    navPrev.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (current > 0) goToSlide(current - 1);
-    });
-
-    navNext.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (current < totalSlides - 1) goToSlide(current + 1);
-    });
-
-    // Dot clicks
-    dots.forEach(dot => {
-      dot.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        goToSlide(parseInt(dot.dataset.index));
-      });
-    });
-
-    // Touch swipe support
-    let touchStartX = 0;
-    const carouselEl = document.getElementById('carousel');
-
-    carouselEl.addEventListener('touchstart', (e) => {
-      touchStartX = e.touches[0].clientX;
-    }, { passive: true });
-
-    carouselEl.addEventListener('touchend', (e) => {
-      const touchEndX = e.changedTouches[0].clientX;
-      const diff = touchStartX - touchEndX;
-      if (Math.abs(diff) > 50) {
-        if (diff > 0 && current < totalSlides - 1) goToSlide(current + 1);
-        else if (diff < 0 && current > 0) goToSlide(current - 1);
       }
     }, { passive: true });
 
@@ -1792,6 +1628,52 @@
     });
 
     loadUpcomingEvent();
+
+    // VoxLive live status: glow the Live Translation button while the service
+    // broadcast is live. The endpoint is edge-cached ~15s, so never poll
+    // faster than that; any error just means "not live".
+    (function () {
+      const voxBtn = document.getElementById('voxlive-btn');
+      const POLL_MS = 30000;
+      let voxTimer = null;
+
+      async function checkVoxLive() {
+        let live = false;
+        try {
+          const res = await fetch('https://voxlive.app/api/listen/sftchurch/live', { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            live = data && data.live === true;
+          }
+        } catch (err) {
+          // network error or endpoint not deployed yet — treat as not live
+        }
+        voxBtn.classList.toggle('is-live', live);
+      }
+
+      function startVoxPolling() {
+        if (voxTimer !== null) return;
+        checkVoxLive();
+        // 0-5s jitter so many open tabs don't sync their requests
+        voxTimer = setTimeout(function tick() {
+          checkVoxLive();
+          voxTimer = setTimeout(tick, POLL_MS);
+        }, POLL_MS + Math.random() * 5000);
+      }
+
+      function stopVoxPolling() {
+        clearTimeout(voxTimer);
+        voxTimer = null;
+      }
+
+      // Only poll while the tab is visible
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopVoxPolling();
+        else startVoxPolling();
+      });
+
+      if (!document.hidden) startVoxPolling();
+    })();
   </script>
 </body>
 </html>

@@ -63,13 +63,17 @@ vanished."
 | `scripts/fetch-events.js` | Parses `calendar.ics` with [node-ical](https://github.com/jens-maus/node-ical) and writes `event.json`. |
 | `scripts/build.js` | Assembles `dist/` (the deployable site) and refuses to run without `event.json`. |
 | `.github/workflows/deploy.yml` | The Action: fetch → pick event → build → deploy. Fully commented. |
-| `avatar.webp`, `hero-bg.webp`, `og-image.png`, `slide1.webp`, favicons | The images — see [The images](#the-images). |
+| `avatar.webp`, `hero-bg.webp`, `og-image.png`, favicons | The images — see [The images](#the-images). |
 | `robots.txt` | Allows everything. |
 | `docs/` | This README's screenshot. Not deployed. |
 
 ## The event card
 
-The card under **Upcoming event** is the only dynamic thing on the page.
+The card under **Upcoming event** is the only thing on the page fed by the
+build pipeline. (One other thing is dynamic in the browser: the **Live
+Translation** button polls VoxLive's public live-status endpoint every 30
+seconds and glows red while a service broadcast is live — see the script at
+the bottom of `index.html`.)
 
 **How an event gets on the site.** The church keeps one calendar (Timely
 Church, but any public iCal feed works). `scripts/fetch-events.js` keeps the
@@ -99,7 +103,6 @@ the rough dimensions and everything just works.
 | `avatar.webp` | 256 × 256 | The round logo at the top of both pages. | Any square image; `.webp` keeps it tiny (8 KB). |
 | `hero-bg.webp` | 1200 × 630 | The blurred photo behind the header. | It's blurred and faded by CSS, so a modest-quality photo is fine. |
 | `og-image.png` | 1200 × 630 | The preview card when the link is shared on iMessage, Facebook, WhatsApp, etc. | Referenced with `?v=2` in the `<meta>` tags — bump that number when you replace the file so chat apps refetch it. |
-| `slide1.webp` | 1456 × 1820 (4:5) | The flyer at the bottom of the home page. Tapping it opens an Instagram post. | Whatever you'd post to Instagram — same aspect ratio. Change the post link on the `carousel-link-overlay` anchor in `index.html`. |
 | `apple-touch-icon.png` | 180 × 180 | Home-screen icon on iOS. | |
 | `favicon-32x32.png`, `favicon-16x16.png` | 32 / 16 px | Browser tab icon. | |
 
@@ -159,8 +162,11 @@ Everything the workflow needs is set in the repo's
    - name, tagline, `<title>`, and the `og:title` / `og:description` meta tags;
    - the `og:url` and `og:image` absolute URLs (they must be *your* domain —
      three places in `index.html`, two in `give/index.html`);
-   - the three link buttons (website, events calendar, donate), the four
-     social buttons, the phone number, and the Instagram post behind the flyer;
+   - the four link buttons (website, events calendar, donate, live
+     translation), the four social buttons, and the phone number;
+   - the Live Translation button's VoxLive slug (`sftchurch`, two places:
+     the button's `href` and the poll URL at the bottom of the script) — or
+     delete the button and that script block if you don't use VoxLive;
    - the giving options in `give/index.html` and in the donate section of
      `index.html`;
    - the two places that strip the event-title prefix for display —
